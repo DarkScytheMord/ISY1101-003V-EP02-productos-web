@@ -1,0 +1,23 @@
+# docker-compose standalone del frontend
+# Asume que productos-app ya esta corriendo en la red compartida productos-network
+# Para levantar el backend: cd ../productos-app && docker compose up -d
+# Para crear la red (solo la primera vez): docker network create productos-network
+services:
+
+  productos-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: productos-web:latest
+    container_name: productos-web
+    environment:
+      BACKEND_HOST: productos-app
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    networks:
+      - productos-network
+
+networks:
+  productos-network:
+    external: true
